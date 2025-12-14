@@ -1,4 +1,7 @@
 package subramanian.project.Digital_Machine_Checklist_Portal.entity;
+
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -10,10 +13,17 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 
+@JsonIdentityInfo(
+        generator = ObjectIdGenerators.PropertyGenerator.class,
+        property = "id"
+)
+
 @Entity
 @Table(name="checklist_items")
 public class CheckListItem {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
+
+    @Id
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne
@@ -23,7 +33,11 @@ public class CheckListItem {
     private String area;
     private Integer itemNumber;
     private String description;
-    private String technicianStatus;
-    private String qcStatus;
+
+    @ManyToOne
+    @JoinColumn(name="technician_id")
+    private CheckListTechnician technicianName;
+
+    private String reviewedBy;
     private String remarks;
 }

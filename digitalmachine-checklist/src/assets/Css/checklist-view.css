@@ -1,0 +1,68 @@
+.checklist-view-container {
+    padding: 16px;
+    font-family: Arial, sans-serif;
+}
+
+.checklist-view-container header {
+    padding: 10px 0;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 16px;
+}
+
+.checklist-view-container header button {
+    padding: 6px 12px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.checklist-view-container header button:hover {
+    background-color: #1565c0;
+}
+
+.checklist-view-container h3 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+.checklist-view-container div.info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #555;
+}
+
+.checklist-view-container hr {
+    margin: 16px 0;
+}
+
+.checklist-view-container h4 {
+    margin-bottom: 8px;
+    color: #1976d2;
+}
+
+.checklist-view-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
+
+.checklist-view-container table th,
+.checklist-view-container table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.checklist-view-container table th {
+    background-color: #f0f0f0;
+}
+
+.checklist-view-container table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}

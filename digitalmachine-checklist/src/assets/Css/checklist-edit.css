@@ -1,0 +1,140 @@
+/* General page padding */
+.checklist-container {
+    padding: 24px;
+    max-width: 2000px;
+    margin: auto;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Form heading */
+.checklist-header h3 {
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: #333;
+    text-align: center;
+}
+
+/* Form fields layout */
+.checklist-container form > div {
+    margin-bottom: 6px;
+}
+
+/* Labels */
+.checklist-container label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    color: #555;
+}
+
+/* Inputs and select styling */
+.checklist-container input,
+.checklist-container select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Table styling */
+.checklist-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background-color: #fff;
+}
+
+.checklist-container th,
+.checklist-container td {
+    padding: 8px 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+.checklist-container th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+
+.checklist-container tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* Buttons */
+.checklist-container button {
+    padding: 8px 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.checklist-container button[type="submit"] {
+    background-color: #1976d2;
+    color: white;
+}
+
+.checklist-container button[type="submit"]:hover {
+    background-color: #115293;
+}
+
+.checklist-container button[type="button"] {
+    background-color: #fb0101;
+}
+
+.checklist-container .add[type="button"] {
+    background-color: #4caf50;
+    color: white;
+}
+
+.checklist-container .add [type="button"]:hover {
+    background-color: #388e3c;
+}
+
+.checklist-container header button {
+    padding: 6px 12px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.checklist-container header button:hover {
+    background-color: #1565c0;
+}
+
+.checklist-container button[type="button"]:hover {
+    background-color: #e0e0e0;
+}
+
+/* Add row button specific style */
+.checklist-container h4 + button {
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .checklist-container {
+        padding: 16px;
+    }
+
+    .checklist-container table,
+    .checklist-container th,
+    .checklist-container td {
+        font-size: 14px;
+    }
+
+    .checklist-container input,
+    .checklist-container select {
+        font-size: 14px;
+    }
+}

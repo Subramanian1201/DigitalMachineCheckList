@@ -1,73 +1,23 @@
-import { useState } from 'react'
-import './App.css'
+import React from 'react';
+import {Routes, Route, Navigate, BrowserRouter} from 'react-router-dom';
+import "bootstrap/dist/css/bootstrap-grid.min.css"
+import Login from './pages/Login.jsx';
+import ChecklistView from "./pages/ChecklistView.jsx";
+import ChecklistForm from "./pages/ChecklistForm.jsx";
+import ChecklistList from "./pages/ChecklistList.jsx";
+import ChecklistEdit from "./pages/ChecklistEdit.jsx";
 
-function App() {
-
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
-
-    const handleClick = async () => {
-        try {
-            const response = await fetch('/auth/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    username: username,
-                    password: password
-                })
-            });
-
-            if (!response.ok) {
-                throw new Error('Login failed');
-            }
-
-            const data = await response.json();
-            console.log("Token received:", data.token);
-
-            // Store token
-            localStorage.setItem("td_token", data.token);
-
-            alert("Login successful!");
-
-        } catch (error) {
-            console.error(error);
-            alert("Error while logging in");
-        }
-    };
-
+export default function App() {
     return (
-        <>
-            <h1>TDConnex Login</h1>
-
-            <div className="login-container">
-                <div className="form-group">
-                    <label>Username</label>
-                    <input
-                        type="text"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        placeholder="Enter username"
-                    />
-                </div>
-
-                <div className="form-group">
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Enter password"
-                    />
-                </div>
-
-                <button onClick={handleClick} className="login-btn">
-                    Login
-                </button>
-            </div>
-        </>
-    )
+        <BrowserRouter>
+        <Routes>
+            <Route path="/" element={<Login />} />
+            <Route path="/view/:id" element={<ChecklistView />} />
+            <Route path="/form" element={<ChecklistForm />} />
+            <Route path="/list/" element={<ChecklistList />} />
+            <Route path="/edit/:id" element={<ChecklistEdit />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        </BrowserRouter>
+    );
 }
-
-export default App;

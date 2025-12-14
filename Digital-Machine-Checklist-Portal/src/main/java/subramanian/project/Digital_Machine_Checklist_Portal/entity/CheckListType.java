@@ -17,5 +17,4 @@ public class CheckListType {
     private Long id;
     @Column(unique=true, nullable=false)
     private String name;
-    private String description;
 }

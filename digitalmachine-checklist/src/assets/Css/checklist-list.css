@@ -1,0 +1,116 @@
+.checklist-container {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.checklist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 15px;
+}
+
+.checklist-header a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #1976d2;
+}
+
+.checklist-header button {
+    padding: 6px 12px;
+    border: none;
+    background-color: #d32f2f;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.checklist-header button:hover {
+    background-color: #b71c1c;
+}
+
+.checklist-title {
+    margin-bottom: 10px;
+}
+
+.checklist-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.checklist-table th {
+    background-color: #f5f5f5;
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.checklist-table td {
+    padding: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.checklist-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.checklist-table tr:hover {
+    background-color: #f0f7ff;
+}
+
+.action-links a {
+    margin: 0 4px;
+    text-decoration: none;
+    color: #1976d2;
+    font-weight: 500;
+}
+
+.action-links a:hover {
+    text-decoration: underline;
+}
+
+.action-links .trash {
+    margin-left: 4px;
+    padding: 4px 8px;
+    border: none;
+    background-color: #e53935;
+    color: white;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.action-links .edit {
+    margin-left: 4px;
+    padding: 4px 8px;
+    border: none;
+    background-color: #4135e5;
+    color: white;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.action-links .view  {
+    margin-left: 4px;
+    padding: 4px 8px;
+    border: none;
+    background-color: #4135e5;
+    color: white;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.action-links .trash:hover {
+    background-color: #c62828;
+}
+
+/* multiple technicians / reviewers display */
+.multi-value {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}

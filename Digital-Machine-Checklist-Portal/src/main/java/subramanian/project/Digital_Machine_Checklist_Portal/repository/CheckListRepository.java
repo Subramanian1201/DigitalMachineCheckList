@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import org.springframework.stereotype.Repository;
+import subramanian.project.Digital_Machine_Checklist_Portal.entity.CheckListTechnician;
 
 import java.time.LocalDate;
 import java.util.List;

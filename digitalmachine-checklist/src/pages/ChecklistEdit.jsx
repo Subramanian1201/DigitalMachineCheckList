@@ -30,29 +30,52 @@ export default function ChecklistEdit() {
     });
 
     useEffect(() => {
-        API.get(`/api/checklists/get/${id}`)
-            .then(res => {
-                const e = res.data;
-                setForm({
-                    checklistType: e.checklistType || null,
-                    workOrder: e.workOrder || "",
-                    shift: e.shift || "",
-                    machineNo: e.machineNo || "",
-                    mouldNo: e.mouldNo || "",
-                    partName: e.partName || "",
-                    partNumber: e.partNumber || "",
-                    productionDate: e.productionDate || "",
-                    productionTime: e.productionTime || "",
-                    status: e.status || "DRAFT",
-                    items: e.items || []
-                });
-            })
-            .catch(err => console.error(err));
+        const load = async () => {
+            try {
+                const token = localStorage.getItem("td_token");
 
-        API.get("/api/checklists/technicians")
-            .then(res => setTechnicians(res.data || []))
-            .catch(err => console.error(err));
+                console.log("Token:", token);
+
+                const res = await fetch(`/api/checklists/get/${id}`, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+                if (!res.ok) throw new Error(res.status);
+                const data = await res.json();
+
+                setForm({
+                    workOrder: data.workOrder || "",
+                    shift: data.shift || "",
+                    machineNo: data.machineNo || "",
+                    mouldNo: data.mouldNo || "",
+                    partName: data.partName || "",
+                    partNumber: data.partNumber || "",
+                    productionDate: data.productionDate || "",
+                    productionTime: data.productionTime || "",
+                    status: data.status || "DRAFT",
+                    items: data.items || []
+                });
+
+                const tRes = await fetch(`/api/checklists/technicians`, {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+                const tData = await tRes.json();
+                setTechnicians(tData || []);
+
+            } catch (err) {
+                console.error("Edit load failed:", err);
+            }
+        };
+
+        load();
     }, [id]);
+
+    if (!form) return <div>Loading...</div>;
+
 
     const handleChange = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -87,43 +110,54 @@ export default function ChecklistEdit() {
         setForm({ ...form, items });
     };
 
-    const handleSubmit = async  (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const payload = {
-            workOrder: form.workOrder,
-            shift: Number(form.shift),
-            machineNo: form.machineNo,
-            mouldNo: form.mouldNo,
-            partName: form.partName,
-            partNumber: form.partNumber,
-            productionDate: form.productionDate,
-            productionTime: form.productionTime,
-            status: form.status,
-            items: form.items.map(it => ({
-                id: it.id, // IMPORTANT for update
-                area: it.area,
-                itemNumber: it.itemNumber,
-                description: it.description,
-                technicianId: it.technicianName?.id || null,
-                reviewedBy: it.reviewedBy,
-                remarks: it.remarks
-            }))
-        };
+        try {
+            const token = localStorage.getItem("td_token");
+            console.log(token)
+            const payload = {
+                id: Number(id),
+                workOrder: form.workOrder,
+                shift: Number(form.shift),
+                machineNo: form.machineNo,
+                mouldNo: form.mouldNo,
+                partName: form.partName,
+                partNumber: form.partNumber,
+                productionDate: form.productionDate,
+                productionTime: form.productionTime,
+                status: form.status,
+                items: form.items.map(it => ({
+                    id: it.id,
+                    area: it.area,
+                    itemNumber: it.itemNumber,
+                    description: it.description,
+                    technicianId: it.technicianName?.id || null,
+                    reviewedBy: it.reviewedBy,
+                    remarks: it.remarks
+                }))
+            };
 
-        console.log(payload);
-        // console.log(API. + `/update/${id}`);
-
-       await API.post(`/api/checklists/update/${id}`, payload)
-            .then(() => {
-                alert("Checklist updated successfully");
-                navigate("/list");
-            })
-            .catch(err => {
-                console.error(err);
-                alert("Update failed");
+            const res = await fetch(`/api/checklists/update/${id}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
             });
+
+            if (!res.ok) throw new Error(res.status);
+
+            alert("Checklist updated successfully");
+            navigate("/list");
+
+        } catch (err) {
+            console.error("Update failed:", err);
+            alert("Update failed");
+        }
     };
+
 
     return (
         <div className="checklist-container" style={{ padding: 16 }}>
@@ -137,7 +171,6 @@ export default function ChecklistEdit() {
 
             <form onSubmit={handleSubmit}>
 
-                {/* Grid layout for checklist header */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 16 }}>
                     <div>
                         <label>Work Order</label><br />

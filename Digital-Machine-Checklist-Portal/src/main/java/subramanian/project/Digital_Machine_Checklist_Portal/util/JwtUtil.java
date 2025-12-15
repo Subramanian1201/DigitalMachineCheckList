@@ -1,32 +1,50 @@
 package subramanian.project.Digital_Machine_Checklist_Portal.util;
 
-import com.auth0.jwt.JWT;
-import com.auth0.jwt.algorithms.Algorithm;
-import com.auth0.jwt.interfaces.DecodedJWT;
-import com.auth0.jwt.exceptions.JWTVerificationException;
+import io.jsonwebtoken.*;
 import org.springframework.stereotype.Component;
+
+import java.util.Date;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import java.security.Key;
 import java.util.Date;
 
 @Component
 public class JwtUtil {
-    private final String secret = "tdconnex_change_this_secret";
-    private final Algorithm algorithm = Algorithm.HMAC256(secret);
-    private final long EXP_MS = 1000L * 60 * 60 * 24;
 
-    public String generateToken(String username){
-        return JWT.create()
-                .withSubject(username)
-                .withIssuedAt(new Date())
-                .withExpiresAt(new Date(System.currentTimeMillis() + EXP_MS))
-                .sign(algorithm);
+    private final String SECRET_KEY = "mysecretkeymysecretkeymysecretkey!"; // at least 256 bits for HS256
+    private final long EXPIRATION_TIME = 1000 * 60 * 60; // 1 hour
+
+    private final Key key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+
+    public String generateToken(String username) {
+        return Jwts.builder()
+                .setSubject(username)
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
+                .signWith(key)
+                .compact();
     }
 
-    public String validateTokenAndGetUsername(String token){
+    public String extractUsername(String token) {
+        return Jwts.parserBuilder()
+                .setSigningKey(key)
+                .build()
+                .parseClaimsJws(token)
+                .getBody()
+                .getSubject();
+    }
+
+    public boolean validateToken(String token) {
         try {
-            DecodedJWT decoded = JWT.require(algorithm).build().verify(token);
-            return decoded.getSubject();
-        } catch (JWTVerificationException e){
-            return null;
+            Jwts.parserBuilder()
+                    .setSigningKey(key)
+                    .build()
+                    .parseClaimsJws(token);
+            return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 }

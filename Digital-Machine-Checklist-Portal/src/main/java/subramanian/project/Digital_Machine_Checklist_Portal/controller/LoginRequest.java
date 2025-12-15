@@ -1,4 +1,4 @@
-package subramanian.project.Digital_Machine_Checklist_Portal.dto;
+package subramanian.project.Digital_Machine_Checklist_Portal.controller;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -10,8 +10,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 
-public class AuthRequest {
+public class LoginRequest {
     private String username;
     private String password;
 }
-

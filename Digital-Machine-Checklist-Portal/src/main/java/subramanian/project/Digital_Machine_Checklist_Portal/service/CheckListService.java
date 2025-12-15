@@ -38,7 +38,6 @@ public class CheckListService {
         this.technicianRepo = technicianRepo;
     }
 
-    // optional debug to confirm wiring at startup
     @PostConstruct
     public void verifyWiring() {
         System.out.println(">>> CheckListService wiring: checklistRepo=" + (checklistRepo != null)
@@ -67,7 +66,6 @@ public class CheckListService {
         entry.setPartName(dto.getPartName());
         entry.setPartNumber(dto.getPartNumber());
         entry.setStatus(dto.getStatus());
-     //   dto.setTechnicianId(dto.getTechnicianId() != null ? entry.getTechnicianName().getId() : null);
 
 
 

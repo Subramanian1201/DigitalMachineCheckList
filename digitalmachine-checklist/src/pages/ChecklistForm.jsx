@@ -44,17 +44,23 @@ export default function ChecklistForm() {
         return () => {
             mountedRef.current = false;
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     async function loadTypes() {
         setLoadingTypes(true);
         try {
-            const res = await API.get('/api/checklists/types');
-            if (!mountedRef.current) return;
-            setTypes(Array.isArray(res.data) ? res.data : []);
-            // you can remove this log later
-            console.debug('Checklist types loaded:', res.data);
+            const token = localStorage.getItem("td_token");
+
+            const res = await fetch('/api/checklists/types', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!res.ok) throw new Error(res.status);
+
+            const data = await res.json();
+            if (mountedRef.current) setTypes(data || []);
         } catch (err) {
             console.error('Error loading checklist types:', err);
             if (mountedRef.current) setTypes([]);
@@ -63,14 +69,22 @@ export default function ChecklistForm() {
         }
     }
 
+
     async function loadTechnicians() {
         setLoadingTechnicians(true);
         try {
-            const res = await API.get('/api/checklists/technicians');
-            if (!mountedRef.current) return;
-            console.log(res.data);
-            setTechnicians(Array.isArray(res.data) ? res.data : []);
-            console.debug('Technicians loaded:', res.data);
+            const token = localStorage.getItem("td_token");
+
+            const res = await fetch('/api/checklists/technicians', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!res.ok) throw new Error(res.status);
+
+            const data = await res.json();
+            if (mountedRef.current) setTechnicians(data || []);
         } catch (err) {
             console.error('Error loading technicians:', err);
             if (mountedRef.current) setTechnicians([]);
@@ -78,6 +92,7 @@ export default function ChecklistForm() {
             if (mountedRef.current) setLoadingTechnicians(false);
         }
     }
+
 
     function initRows(count = 1) {
         const n = Math.max(0, parseInt(count, 10) || 0);
@@ -132,58 +147,71 @@ export default function ChecklistForm() {
 
     async function handleSave() {
         try {
+            const token = localStorage.getItem("td_token");
+
             if (!entry.checklistType) {
                 alert('Checklist type required');
                 return;
             }
 
             const derivedTechnician =
-                entry.technician ||
-                entry.items.find(it => it.technician)?.technician ||
-                null;
+                entry.items.find(it => it.technician)?.technician || null;
 
             if (!derivedTechnician) {
                 alert('Please select technician in at least one row');
                 return;
             }
-            console.log(entry)
+
             const payload = {
-                checklistTypeId: Number(entry.checklistType.id) ,
+                checklistTypeId: Number(entry.checklistType.id),
                 workOrder: entry.workOrder,
                 shift: Number(entry.shift),
                 productionDate: entry.productionDate,
-                productionTime: entry.productionTime
-                    ? entry.productionTime.length === 5
-                        ? entry.productionTime + ':00'
-                        : entry.productionTime
-                    : null,
+                productionTime: entry.productionTime?.length === 5
+                    ? entry.productionTime + ':00'
+                    : entry.productionTime,
                 machineNo: entry.machineNo,
                 mouldNo: entry.mouldNo,
                 partName: entry.partName,
                 partNumber: entry.partNumber,
                 status: entry.status,
-                techniciansName: derivedTechnician ? [Number(derivedTechnician.id || derivedTechnician)] : [],
+                techniciansName: [derivedTechnician.id],
                 items: entry.items.map(it => ({
-                    area: it.area || 'General',
-                    itemNumber: Number(it.itemNumber),
-                    description: it.description || '',
-                    technicianId: it.technician ? Number(it.technician.id) : null,
+                    area: it.area,
+                    itemNumber: it.itemNumber,
+                    description: it.description,
+                    technicianId: it.technician?.id || null,
                     reviewedBy: it.reviewedBy,
-                    remarks: it.remarks || ''
+                    remarks: it.remarks
                 }))
             };
 
-            console.log('FINAL PAYLOAD ', JSON.stringify(payload, null, 2));
+            console.log("FINAL PAYLOAD : ", payload);
 
-            await API.post('/api/checklists/add', payload);
+            const res = await fetch('/api/checklists/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) {
+                const text = await res.text();
+                console.error(text);
+                throw new Error(text);
+            }
+
             alert('Checklist saved successfully');
             navigate('/list');
 
         } catch (err) {
-            console.error('Save failed:', err.response?.data || err);
+            console.error('Save failed:', err);
             alert('Save failed. Check console.');
         }
     }
+
 
 
 

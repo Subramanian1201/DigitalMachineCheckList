@@ -13,7 +13,7 @@ export default function Login() {
         e.preventDefault();
         try {
             const res = await API.post('/auth/login', { username, password });
-            localStorage.setItem('td_token', res.data.token);
+            localStorage.setItem('td_token', res.data);
             nav('/list');
         } catch (err) {
             console.error(err);

@@ -10,8 +10,31 @@ export default function ChecklistView(){
     const back = () => { window.history.back(); }
 
     useEffect(()=>{
-        API.get(`/api/checklists/get/${id}`)
-            .then(r=>setEntry(r.data));
+        const load = async () => {
+            try{
+                const token = localStorage.getItem('td_token');
+
+                const res = await fetch(`/api/checklists/get/${id}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if(!res.ok){
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
+
+                const data = await res.json();
+                setEntry(data);
+            }
+            catch(err){
+                console.error('View Fetch Error:', err);
+            }
+        }
+
+        load();
     },[id]);
 
     if(!entry) return <div>Loading...</div>;

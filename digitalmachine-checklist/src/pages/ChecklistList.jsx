@@ -1,20 +1,34 @@
 import React, { useEffect, useState } from 'react';
-import API from '../api/api';
 import { useNavigate, Link } from 'react-router-dom';
 import '../assets/Css/checklist-list.css';
-import { FaPencil} from "react-icons/fa6";
-import {FaDoorClosed, FaEye, FaPlus, FaTrash} from "react-icons/fa";
-import {MdLogout} from "react-icons/md";
+import { FaPencil } from "react-icons/fa6";
+import { FaEye, FaPlus, FaTrash } from "react-icons/fa";
+import { MdLogout } from "react-icons/md";
 
 export default function ChecklistList() {
     const [list, setList] = useState([]);
     const navigate = useNavigate();
+
     const load = async () => {
         try {
-            const res = await API.get('/api/checklists/get');
-            setList(res.data);
+            const token = localStorage.getItem('td_token');
+
+            const res = await fetch('/api/checklists/get', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!res.ok) {
+                throw new Error(`HTTP error! status: ${res.status}`);
+            }
+
+            const data = await res.json();
+            setList(data);
         } catch (err) {
-            console.error(err);
+            console.error('Fetch error:', err);
         }
     };
 
@@ -27,28 +41,43 @@ export default function ChecklistList() {
         window.location.href = '/';
     };
 
-    function del(id) {
+    const del = async (id) => {
         if (!window.confirm("Are you sure?")) return;
 
-        API.delete(`/api/checklists/delete/${id}`)
-            .then(() => load())
-            .catch(err => console.error(err));
-    }
+        try {
+            const token = localStorage.getItem('td_token');
 
-    function view(id) {
+            const res = await fetch(`/api/checklists/delete/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!res.ok) {
+                throw new Error(`Delete failed: ${res.status}`);
+            }
+
+            load();
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    const view = (id) => {
         navigate(`/view/${id}`);
-    }
+    };
 
-    function edit(id) {
+    const edit = (id) => {
         navigate(`/edit/${id}`);
-    }
+    };
 
     return (
         <div className="checklist-container">
 
             <header className="checklist-header">
-                <Link to="/form"><FaPlus/> Create Checklist</Link>
-                <button onClick={logout}>Logout <MdLogout/></button>
+                <Link to="/form"><FaPlus /> Create Checklist</Link>
+                <button onClick={logout}>Logout <MdLogout /></button>
             </header>
 
             <h3 className="checklist-title">Digital Checklist</h3>
@@ -86,7 +115,7 @@ export default function ChecklistList() {
                         <td>{l.productionTime}</td>
                         <td>{l.status}</td>
 
-                        <td className="">
+                        <td>
                             {l.items?.map((i, idx) => (
                                 <span key={idx}>{i.technicianName}</span>
                             ))}
@@ -99,9 +128,9 @@ export default function ChecklistList() {
                         </td>
 
                         <td className="action-links">
-                            <button className="view" onClick={() => view(l.id)}><FaEye/></button>
-                            <button className="edit" onClick={() => edit(l.id)}><FaPencil/></button>
-                            <button className="trash" onClick={() => del(l.id)}><FaTrash/></button>
+                            <button className="view" onClick={() => view(l.id)}><FaEye /></button>
+                            <button className="edit" onClick={() => edit(l.id)}><FaPencil /></button>
+                            <button className="trash" onClick={() => del(l.id)}><FaTrash /></button>
                         </td>
                     </tr>
                 ))}
